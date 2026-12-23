@@ -13,3 +13,9 @@ Android 8+ with an updated Android System WebView is required. The Kotlin activi
 For browser development run npm ci and npm run dev inside web/. Edit the React UI there. The Android entry point is app/src/main/java/io/github/areorgb/opengym/MainActivity.kt.
 
 Adapted from Areo-RGB/openGym2 on 2026-12-23. See LICENSE and NOTICE.md. The original stills are restricted to non-commercial openGym forks. Replace or separately license them for other uses.
+
+## Exercise illustrations
+
+The ZIP files in web/illustrations contain the unmodified WebP stills. Vite serves them directly during development and writes each original file to dist/exercise-media/still during production builds. Android packages that same output offline. No manual extraction is needed.
+
+Keep numeric WebP filenames at the root of each ZIP, with no duplicates across archives. Restart Vite after changing an archive. The usage restrictions in NOTICE.md still apply.
