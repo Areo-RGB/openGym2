@@ -1,8 +1,15 @@
-# openGym UI
+# openGym for Android
 
-Standalone Vite frontend adapted from https://github.com/Areo-RGB/openGym2 on 2026-12-23.
-Use Node 22.12+ or Node 24. Run npm ci and npm run dev. For production use npm run build and serve dist as static files, or run npm run preview to check it locally.
+Open this repository root in Android Studio with Android SDK 35, JDK 17 or 21 and Node 22.12+ on PATH. Select the app configuration and Run, or use the Gradle wrapper.
 
-Demo mode seeds example history and saves changes in this browser. Sign-in, server sync and administration are unavailable. No API, native project, service worker or video files are shipped. Shared client modules are in src/shared. The exercise catalogue uses local stills.
+```sh
+./gradlew :app:assembleDebug
+```
 
-See LICENSE and NOTICE.md. The unmodified exercise images are for non-commercial openGym forks only. Replace them or obtain a separate licence before other use.
+On Windows use gradlew.bat. The debug APK is written to app/build/outputs/apk/debug/app-debug.apk. The first build needs internet for dependencies. Gradle installs the locked npm dependencies and bundles the Vite build automatically.
+
+Android 8+ with an updated Android System WebView is required. The Kotlin activity serves the bundled UI through AndroidX WebViewAssetLoader. No internet permission, server, sync, or packaged videos. Demo history and edits stay in local WebView storage. Clearing app data removes them. External links open in other apps. Native camera, notifications, downloads and file pickers are outside this wrapper.
+
+For browser development run npm ci and npm run dev inside web/. Edit the React UI there. The Android entry point is app/src/main/java/io/github/areorgb/opengym/MainActivity.kt.
+
+Adapted from Areo-RGB/openGym2 on 2026-12-23. See LICENSE and NOTICE.md. The original stills are restricted to non-commercial openGym forks. Replace or separately license them for other uses.
