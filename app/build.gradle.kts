@@ -7,16 +7,24 @@ val web = rootProject.file("web")
 val npm = if (System.getProperty("os.name").startsWith("Windows")) "npm.cmd" else "npm"
 val installWeb by tasks.registering(Exec::class) {
     workingDir(web)
-    inputs.files(web.resolve("package.json"), web.resolve("package-lock.json"))
+    val lock = web.resolve("package-lock.json")
+    inputs.files(web.resolve("package.json"), lock)
     outputs.dir(web.resolve("node_modules"))
-    commandLine(npm, "ci", "--no-audit", "--no-fund")
+    val flags = listOf("--include=dev", "--no-audit", "--no-fund")
+    if (lock.isFile && lock.length() > 0) {
+        commandLine(listOf(npm, "--prefix", web.absolutePath, "ci") + flags)
+    } else {
+        // Some project imports omit npm lockfiles. Keep generated files out of the source tree.
+        doFirst { logger.warn("Missing web/package-lock.json. Installing from package.json.") }
+        commandLine(listOf(npm, "--prefix", web.absolutePath, "install", "--package-lock=false") + flags)
+    }
 }
 val buildWeb by tasks.registering(Exec::class) {
     dependsOn(installWeb)
     workingDir(web)
     inputs.files(fileTree(web) { exclude("node_modules/**", "dist/**") })
     outputs.dir(web.resolve("dist"))
-    commandLine(npm, "run", "build")
+    commandLine(npm, "--prefix", web.absolutePath, "run", "build")
 }
 val bundledAssets = layout.buildDirectory.dir("generated/webAssets")
 val bundleWeb by tasks.registering(Sync::class) {
